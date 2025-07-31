@@ -11,7 +11,8 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
-
+#file data posgres local
+/postgres
 # OS
 .DS_Store
 
