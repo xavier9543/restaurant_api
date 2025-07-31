@@ -16,9 +16,9 @@ npm run prisma:push
 ```
 npm run prisma:generate
 ```
-8. Levantar: ```npm run start:dev```
+8. Seedear la base de datos
+```
+npm run prisma:seed:product
+```
+9. Levantar: ```npm run start:dev```
 
-9. Ejecutar SEED 
-```
-http://localhost:3000/api/seed
-```

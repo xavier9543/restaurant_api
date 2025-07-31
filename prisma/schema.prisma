@@ -6,7 +6,6 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -16,11 +15,12 @@ datasource db {
 
 
 model Product {
-  id         Int           @id @default(autoincrement())
+  id         String        @id @default(uuid()) @db.Uuid
   name       String
   price      Decimal       @db.Decimal(10, 2)
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?     // Campo para borrado lógico
 
   orderItems OrderItem[]
 
@@ -28,9 +28,11 @@ model Product {
 }
 
 model Order {
-  id         Int           @id @default(autoincrement())
+  id         String        @id @default(uuid()) @db.Uuid
   total      Decimal       @db.Decimal(10, 2)
   createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?     // Campo para borrado lógico
 
   orderItems OrderItem[]
 
@@ -38,11 +40,10 @@ model Order {
 }
 
 model OrderItem {
-  id        Int      @id @default(autoincrement())
-  orderId   Int
-  productId Int
+  id        String    @id @default(uuid()) @db.Uuid
+  orderId   String    @db.Uuid
+  productId String    @db.Uuid
   quantity  Int
-  price     Decimal   @db.Decimal(10, 2)
   createdAt DateTime  @default(now())
 
   order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)

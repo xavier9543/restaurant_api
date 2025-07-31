@@ -15,8 +15,10 @@ const envSchema = z.object({
   JWT_SECRET: z.string({
     message: 'JWT_SECRET es requerido',
   }).min(1, 'JWT_SECRET no puede estar vacío'),
+  DATABASE_URL: z.string({
+    message: 'DATABASE_URL es requerido',
+  }).min(1, 'DATABASE_URL no puede estar vacío'),
 
-  DB_USER: z.string({ message: 'DB_USER es requerido' }),
   DB_PASS: z.string({ message: 'DB_PASS es requerido' }),
   DB_HOST: z.string({ message: 'DB_HOST es requerido' }),
   DB_PORT: z.coerce.number({ message: 'DB_PORT es requerido' }),
@@ -44,15 +46,10 @@ if (!parsed.success) {
 const {
   PORT,
   JWT_SECRET,
-  DB_USER,
-  DB_PASS,
-  DB_HOST,
-  DB_PORT,
-  DB_NAME
+  DATABASE_URL,
 } = parsed.data;
 
 // Construir la DATABASE_URL dinámicamente
-const DATABASE_URL = `postgresql://${DB_USER}:${DB_PASS}@${DB_HOST}:${DB_PORT}/${DB_NAME}`;
 
 export const envs: Envs = {
   PORT,
