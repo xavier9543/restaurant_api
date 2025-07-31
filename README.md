@@ -1,4 +1,4 @@
-# restaurant_api
+# restaurant_api node 20.x
 
 1. Clonar proyecto
 2. ```npm install```
