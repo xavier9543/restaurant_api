@@ -14,6 +14,8 @@ async function bootstrap() {
     transform: true,
   }));
 
+  app.enableCors();
+
   // Configuración de Swagger
   const config = new DocumentBuilder()
     .setTitle('API de Restaurante')
