@@ -6,11 +6,58 @@
 
 generator client {
   provider = "prisma-client-js"
+  seed     = "ts-node prisma/seed.ts"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(uuid()) @db.Uuid
+  fullName  String
+  email     String     @unique
+  password  String
+  role      Role       @default(WAITER)
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  options   UserOption[]
+}
+
+model Option {
+  id        String         @id @default(uuid()) @db.Uuid
+  name      String         @unique              // Ej: "Productos"
+  path      String                              // Ej: "/products"
+  icon      String                              // Opcional para el frontend
+  parentId  String?      @db.Uuid                    // Para anidar opciones
+  parent    Option?      @relation("Parent", fields: [parentId], references: [id])
+  children  Option[]     @relation("Parent")
+  permissions Permission[]
+
+  UserOption UserOption[]
+}
+
+model Permission {
+  id        String   @id @default(uuid()) @db.Uuid
+  action    String                          // Ej: "CREATE", "READ", "UPDATE", "DELETE"
+  optionId  String     @db.Uuid 
+  option    Option   @relation(fields: [optionId], references: [id])
+}
+
+model UserOption {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String     @db.Uuid 
+  optionId     String     @db.Uuid 
+  user         User     @relation(fields: [userId], references: [id])
+  option       Option   @relation(fields: [optionId], references: [id])
+  permissions  String[]        // Ej: ["CREATE", "READ"]
+}
+
+enum Role {
+  ADMIN
+  WAITER
 }
 
 
